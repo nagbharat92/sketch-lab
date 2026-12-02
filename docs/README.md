@@ -1,6 +1,6 @@
 # Sketch Lab documentation
 
-- [Project summary](PROJECT-SUMMARY.md): purpose, architecture and local conversion status.
+- [Project report and agent handoff](PROJECT-SUMMARY.md): shipped experience, project history, design decisions, rejected experiments, architecture and future-work boundaries.
 - `design-system/`: retained token, typography and component design references.
 - `motion/`: content-transition rationale and specification.
 - `archive/`: historical portfolio plans, the June project summary and content-authoring handoff. These describe earlier work, not the current roadmap.

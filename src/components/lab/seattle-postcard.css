@@ -1,0 +1,183 @@
+.seattle-page {
+  display: grid;
+  align-items: center;
+  gap: 3rem;
+  min-height: min(650px, 75svh);
+}
+
+.seattle-editorial {
+  min-width: 0;
+}
+
+.seattle-story {
+  position: relative;
+  display: flow-root;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: var(--text);
+}
+
+.seattle-story .justice-drop-cap {
+  float: left;
+  position: relative;
+  width: 2.5em;
+  height: 3.4em;
+  font-family: var(--font-display);
+}
+
+.seattle-story .justice-drop-cap > span {
+  position: absolute;
+  font-size: 3.8em;
+  line-height: 1;
+}
+
+.seattle-story .justice-drop-cap > .sr-only {
+  font-size: inherit;
+}
+
+.seattle-story .justice-drop-cap svg {
+  display: block;
+}
+
+.seattle-story[data-justice="justified"] .justice-drop-cap {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.seattle-story + .seattle-story {
+  margin-top: 1.25rem;
+}
+
+.seattle-generate {
+  position: relative;
+  width: 100%;
+  min-height: 3.75rem;
+  margin-top: 2rem;
+  padding: 1rem 1.5rem;
+  border-radius: 9999px;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.seattle-generate:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 5px;
+}
+
+.seattle-postcard {
+  width: 100%;
+  max-width: 760px;
+  min-width: 0;
+  margin: 0;
+  justify-self: center;
+  perspective: 1100px;
+}
+
+.seattle-postcard-art {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.postcard-caption {
+  font-family: var(--font-display);
+  font-size: 22px;
+}
+
+.postcard-note {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+
+.postcard-greeting,
+.postcard-location {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+}
+
+.postcard-lettering {
+  font-family: var(--font-display);
+  font-size: 62px;
+  letter-spacing: -2px;
+}
+
+.postcard-location {
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+
+.postcard-shop-sign {
+  font-family: var(--font-sans);
+  font-size: 6.5px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.postcard-stamp-label {
+  font-family: var(--font-sans);
+  font-size: 6px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+@keyframes postcard-rain-fall {
+  0% { transform: translate(0, -20px); opacity: 0; }
+  12%, 82% { opacity: var(--drop-opacity); }
+  100% { transform: translate(var(--drop-drift), 343px); opacity: 0; }
+}
+
+@keyframes postcard-splash {
+  0%, 88% { transform: scale(0.3); opacity: 0; }
+  93% { opacity: 0.4; }
+  100% { transform: scale(1.7, 0.7); opacity: 0; }
+}
+
+.postcard-rain {
+  animation: postcard-rain-fall 3s linear infinite;
+}
+
+.postcard-splash {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: postcard-splash 3s linear infinite;
+}
+
+.seattle-postcard-art[data-animated="false"] .postcard-rain {
+  animation: none;
+  transform: translate(var(--drop-rest-x), var(--drop-rest-y));
+  opacity: var(--drop-opacity);
+}
+
+.seattle-postcard-art[data-animated="false"] .postcard-splash {
+  animation: none;
+  opacity: 0.3;
+}
+
+@media (min-width: 1024px) {
+  .seattle-page {
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+    gap: clamp(3rem, 5vw, 5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .postcard-rain {
+    animation: none;
+    transform: translate(var(--drop-rest-x), var(--drop-rest-y));
+    opacity: var(--drop-opacity);
+  }
+
+  .postcard-splash {
+    animation: none;
+    opacity: 0.3;
+  }
+}

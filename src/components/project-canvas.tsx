@@ -49,6 +49,7 @@ export function ProjectCanvas({ page }: ProjectCanvasProps) {
                 (block.componentId === 'lab-home' ||
                  block.componentId === 'folder-lab' ||
                  block.componentId === 'seattle-lab' ||
+                 block.componentId === 'watercolor-lab' ||
                 block.componentId === 'type-lab' ||
                 block.componentId === 'color-lab' ||
                 block.componentId === 'motion-lab' ||

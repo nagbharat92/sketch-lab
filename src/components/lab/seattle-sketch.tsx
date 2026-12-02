@@ -3,6 +3,7 @@ import type { CSSProperties } from "react"
 import { roughPathInfos, ROUGH_OPTIONS } from "@/components/lab/rough"
 import { cn } from "@/lib/utils"
 import { useBoilSeed } from "@/hooks/use-boil-seed"
+import { SEATTLE_NEEDLE_SHAPES } from "./seattle-needle"
 
 const doodleInk = {
   ...ROUGH_OPTIONS,
@@ -27,16 +28,6 @@ const skylinePaths = skylineShapes.flatMap((d, i) => roughPathInfos(d, {
   strokeWidth: 3.5,
   seed: 201 + i,
 }))
-const needleShapes = [
-  { d: "M150 44 Q151 54 149 64", weight: 4.5 },
-  { d: "M139 70 Q150 65 164 71", weight: 4.8 },
-  { d: "M116 83 Q147 73 186 81", weight: 6.2 },
-  { d: "M123 89 Q151 98 181 87", weight: 5 },
-  { d: "M130 99 C139 123 150 141 149 163 C148 183 141 204 137 217", weight: 5.4 },
-  { d: "M174 97 C165 121 156 141 157 163 C158 186 167 204 173 217", weight: 5.8 },
-  { d: "M151 103 C154 140 151 181 154 215", weight: 4.4 },
-  { d: "M132 222 Q151 226 178 220", weight: 2.6 },
-]
 const drops = Array.from({ length: 32 }, (_, i) => {
   const depth = ((i * 137 + 43) % 997) / 997
   const length = 4 + depth * 9
@@ -80,7 +71,7 @@ export function SeattleSketch({ raining = true, speed = 1, className, tightFrame
   const clipId = `seattle-rain-${useId().replace(/:/g, "")}`
   const needleSeed = useBoilSeed(81, raining)
   const needlePaths = useMemo(
-    () => needleShapes.map((shape, i) => roughPathInfos(shape.d, {
+    () => SEATTLE_NEEDLE_SHAPES.map((shape, i) => roughPathInfos(shape.d, {
       ...doodleInk,
       strokeWidth: shape.weight,
       seed: needleSeed + i,

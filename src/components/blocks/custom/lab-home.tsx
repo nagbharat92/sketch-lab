@@ -16,6 +16,7 @@ const DESCRIPTIONS: Record<string, string> = {
   backgrounds: "A little warmer? A little cooler? Find a palette for day and night.",
   motion: "Find the moment a still drawing starts to feel alive.",
   "flower-lab": "Grow a hand-drawn garden. Every click plants a different mix.",
+  "watercolor-lab": "Just add water. Loose colour, sketchy ink and happy accidents.",
   "text-boil": "Give a few letters a gentle wobble. A little goes a long way.",
   controls: "Slide, tick and click. Familiar things with a hand-drawn twist.",
   seattle: "A familiar skyline and a little drizzle. My small Seattle sign-off.",

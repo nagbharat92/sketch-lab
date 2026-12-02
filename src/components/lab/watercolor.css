@@ -1,0 +1,57 @@
+.watercolor-page {
+  --watercolor-paper: var(--neutral-0);
+  --watercolor-ink: var(--neutral-800);
+  --lab-surface: var(--surface);
+  width: 100%;
+}
+.watercolor-intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; margin-bottom: 2rem; }
+.watercolor-eyebrow { display: flex; align-items: center; gap: 0.5rem; color: var(--text-muted); font-size: 0.8rem; }
+.watercolor-intro h1 { font-family: var(--font-display); font-size: clamp(2.7rem, 4.8vw, 3.4rem); line-height: 1.1; margin: 0.7rem 0 1rem; letter-spacing: -0.035em; }
+.watercolor-story { max-width: 27rem; color: var(--text-muted); font-size: 1rem; line-height: 1.65; }
+.watercolor-remix { position: relative; display: flex; align-items: center; justify-content: center; gap: 0.65rem; padding: 0.95rem 1.3rem; border-radius: 0.65rem; background: var(--accent-primary); color: var(--accent-primary-ink); font-size: 0.9rem; font-weight: 600; cursor: pointer; white-space: nowrap; margin-bottom: 0.35rem; }
+.watercolor-remix:hover { background: var(--accent-yellow); }
+.watercolor-page button:focus-visible, .watercolor-page a:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 5px; }
+.watercolor-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.1rem; }
+.watercolor-tabs { display: flex; gap: 0.25rem; flex-wrap: wrap; }
+.watercolor-tabs button { padding: 0.6rem 0.9rem; color: var(--text-muted); font-size: 0.85rem; border-radius: 0.6rem; cursor: pointer; }
+.watercolor-tabs button[aria-pressed="true"] { background: var(--surface-raised); color: var(--text); }
+.watercolor-tabs button:hover { color: var(--text); }
+.watercolor-palettes { display: flex; gap: 0.5rem; }
+.watercolor-palettes button { position: relative; padding: 0.3rem 0.35rem; border-radius: 0.65rem; cursor: pointer; }
+.watercolor-palettes button[aria-pressed="true"] { background: var(--surface-raised); outline: 1px solid var(--border); }
+.watercolor-palette-name { position: absolute; top: calc(100% + 0.35rem); left: 50%; transform: translateX(-50%); font-size: 0.65rem; white-space: nowrap; background: var(--surface); color: var(--text); border-radius: 0.3rem; padding: 0.2rem 0.4rem; opacity: 0; pointer-events: none; z-index: 3; }
+.watercolor-palettes button:hover .watercolor-palette-name, .watercolor-palettes button:focus-visible .watercolor-palette-name { opacity: 1; }
+.watercolor-paper-wrap { position: relative; border: 1px solid var(--border); border-radius: 0.6rem; padding: 0.5rem; background: var(--surface); }
+.watercolor-paper { position: relative; display: block; width: 100%; aspect-ratio: 3 / 2; overflow: hidden; background: var(--watercolor-paper); border-radius: 0.3rem; cursor: crosshair; touch-action: pan-y; color: var(--watercolor-ink); }
+.watercolor-pigment, .watercolor-ink { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.watercolor-ink { transition: opacity 180ms ease; }
+.watercolor-paper-note { position: absolute; left: 4%; top: 5%; font-family: var(--font-display); font-size: clamp(0.65rem, 1.6vw, 1rem); opacity: 0.55; transform: rotate(-3deg); }
+.watercolor-number { position: absolute; bottom: 4%; right: 4%; font-size: 0.7rem; font-variant-numeric: tabular-nums; opacity: 0.5; }
+.watercolor-working { position: absolute; bottom: 1rem; left: 1.5rem; color: var(--watercolor-ink); background: var(--watercolor-paper); padding: 0.3rem 0.6rem; border-radius: 0.35rem; font-size: 0.75rem; pointer-events: none; }
+.watercolor-caption { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin: 0.65rem 0.2rem 1.6rem; color: var(--text-muted); font-size: 0.75rem; }
+.watercolor-caption button { display: flex; align-items: center; gap: 0.4rem; padding: 0.4rem; cursor: pointer; }
+.watercolor-caption button:disabled { opacity: 0.4; cursor: default; }
+.watercolor-controls { display: grid; grid-template-columns: 1fr 1fr auto; align-items: center; gap: 2rem; padding: 1.2rem 1.4rem; border-radius: 0.8rem; background: var(--surface); }
+.watercolor-ink-toggle { display: flex; align-items: center; gap: 0.6rem; font-size: 0.85rem; cursor: pointer; padding: 0.5rem; }
+.watercolor-toggle-mark { display: grid; place-items: center; border: 1px solid var(--text-muted); border-radius: 50%; width: 1.5rem; height: 1.5rem; font-family: var(--font-display); }
+.watercolor-credit { margin-top: 1.3rem; font-size: 0.75rem; line-height: 1.8; text-align: center; color: var(--text-muted); }
+.watercolor-credit a { text-decoration: underline; text-underline-offset: 3px; }
+.watercolor-error { color: var(--destructive); font-size: 0.9rem; margin-bottom: 1rem; }
+@media (max-width: 640px) {
+  .watercolor-intro { flex-direction: column; align-items: flex-start; gap: 1.1rem; margin-bottom: 1.4rem; }
+  .watercolor-intro h1 { font-size: 3rem; }
+  .watercolor-remix { width: 100%; }
+  .watercolor-toolbar { gap: 0.75rem; }
+  .watercolor-tabs { width: 100%; justify-content: space-between; }
+  .watercolor-tabs button { padding: 0.5rem 0.65rem; }
+  .watercolor-palettes { margin-left: auto; }
+  .watercolor-paper-wrap { padding: 0.3rem; }
+  .watercolor-paper-note { font-size: 0.65rem; }
+  .watercolor-number { font-size: 0.6rem; }
+  .watercolor-controls { grid-template-columns: 1fr 1fr; gap: 0.8rem 1.1rem; padding: 1rem; }
+  .watercolor-ink-toggle { grid-column: 1 / -1; justify-content: center; }
+  .watercolor-caption { font-size: 0.65rem; gap: 0.4rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .watercolor-ink { transition: none; }
+}

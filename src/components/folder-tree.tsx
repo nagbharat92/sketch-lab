@@ -24,6 +24,7 @@ const LAB_HINTS: Record<string, string> = {
   backgrounds: "Find your palette",
   motion: "Find its rhythm",
   "flower-lab": "Grow a hand-drawn garden",
+  "watercolor-lab": "Let the colour wander",
   "text-boil": "Bring letters to life",
   controls: "Play with the details",
   seattle: "A little personal signature",

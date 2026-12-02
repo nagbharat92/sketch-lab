@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react"
 import type { CustomBlock } from "@/data/pages"
 import { LabHome } from "@/components/blocks/custom/lab-home"
 import { FolderLab } from "@/components/blocks/custom/folder-lab"
@@ -8,6 +9,8 @@ import { FlowerLab } from "@/components/blocks/custom/flower-lab"
 import { ControlsLab } from "@/components/blocks/custom/controls-lab"
 import { TextBoilLab } from "@/components/blocks/custom/text-boil-lab"
 import { SeattleLab } from "@/components/blocks/custom/seattle-lab"
+
+const WatercolorLab = lazy(() => import("@/components/blocks/custom/watercolor-lab").then((module) => ({ default: module.WatercolorLab })))
 
 type CustomBlockComponent = React.ComponentType<{
   index: number
@@ -32,6 +35,7 @@ const REGISTRY: Record<string, CustomBlockComponent> = {
   'controls-lab': ControlsLab,
   'text-boil':    TextBoilLab,
   'seattle-lab':  SeattleLab,
+  'watercolor-lab': WatercolorLab,
 }
 
 export function CustomBlockRenderer({
@@ -52,5 +56,7 @@ export function CustomBlockRenderer({
     return null
   }
 
-  return <Component index={index} props={block.props} />
+  return <Suspense fallback={<p role="status" className="py-12 text-center text-muted-foreground">Preparing the paper...</p>}>
+    <Component index={index} props={block.props} />
+  </Suspense>
 }

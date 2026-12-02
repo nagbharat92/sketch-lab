@@ -6,7 +6,7 @@ Try Sketch Lab: [https://nagbharat92.github.io/sketch-lab/](https://nagbharat92.
 
 ## Labs
 
-Strokes, Type, Colour, Motion, Bloom, Controls, Wobble and Seattle. Most labs expose live controls for exploring their visual style; Bloom is an interactive magazine spread with a single garden-generation button. Home has a personal introduction, a Bloom invitation and lab previews, without an Explore menu. Within the labs, the Explore drawer provides illustrated navigation and short descriptions, including a Home row.
+Strokes, Type, Colour, Motion, Bloom, Watercolor, Controls, Wobble and Seattle. Most labs expose live controls for exploring their visual style; Bloom is an interactive magazine spread with a single garden-generation button. Home has a personal introduction, a Bloom invitation and lab previews, without an Explore menu. Within the labs, the Explore drawer provides illustrated navigation and short descriptions, including a Home row.
 
 Seattle explores a personal signature: a rough-drawn Space Needle cycling through ink seeds, a quiet static skyline, and animated drizzle with tiny splashes. Its compact version appears in the drawer with a red heart credit, X/GitHub profile links and source/theme controls. Animation respects reduced motion; the drawer signature runs only while open.
 
@@ -28,6 +28,14 @@ Selected framing uses the visible sticker silhouette rather than SVG bounds infl
 
 Startup shows only the Bloom loader. The garden and prose prepare in a transparent, inert container so layout can be measured, then become visible together only after artwork and both paragraphs are ready.
 
+Watercolor is a separate, lazy-loaded experiment at `#/watercolor-lab`: seeded floral,
+puddle and leaf studies combine translucent polygon washes with independent rough.js
+ink. Watercolorizer generates bounded layers in a dedicated worker; a fixed-resolution
+Canvas paints the pigment and paper tooth, while SVG ink can wiggle without repainting
+the washes. Tap the paper to add up to ten splashes, change water/pigment or palette,
+toggle ink, undo, or generate a new study. The warm paper stays light in both themes.
+The technique is inspired by Tyler Hobbs; attribution links are on the page.
+
 ## Local development
 
 ```sh
@@ -42,6 +50,7 @@ npm run build
 npm run lint
 npx tsc --noEmit
 npm run test:garden
+npm run test:watercolor
 ```
 
 Use Node 22.12 or newer. The dependency-free garden tests use Node's built-in test runner and TypeScript stripping. They cover 2,000 casts, fixed anatomy snapshots, original bud sizes, non-repeating palettes and independence between scene generation and animated ink.

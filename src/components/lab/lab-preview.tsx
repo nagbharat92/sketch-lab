@@ -67,6 +67,16 @@ export function LabPreview({ id, active, compact = false }: { id: string; active
       )
     case "flower-lab":
       return <Bloom size={compact ? 36 : 112} radius={compact ? 15 : 46} shape={DEFAULT_BLOOM} fill="var(--accent-primary)" seed={7} centerHole spin={active} />
+    case "watercolor-lab":
+      return (
+        <svg width={compact ? 40 : 136} height={compact ? 32 : 108} viewBox="0 0 136 108"
+          className={cn(active && compact && "ink-boil-on")}>
+          <path fill="var(--accent-rose)" opacity={0.6} d="M25 32 Q51 10 73 32 Q95 55 67 75 Q33 83 20 61 Q12 48 25 32" />
+          <path fill="var(--accent-blue-wheel)" opacity={0.55} d="M61 43 Q81 24 105 44 Q123 65 99 85 Q73 97 58 71 Q48 53 61 43" />
+          <path fill="var(--accent-yellow)" opacity={0.65} d="M50 28 Q77 12 91 34 Q103 53 83 67 Q60 78 45 58 Q35 40 50 28" />
+          <path fill="none" stroke="currentColor" strokeWidth={0.8} opacity={0.6} d="M27 35 Q18 51 30 66 M93 80 Q105 76 109 62" />
+        </svg>
+      )
     case "text-boil":
       return <span className={cn("text-4xl font-bold", compact && "text-xl", active && "ink-boil-on")}>{compact ? "Aa" : "Hello."}</span>
     case "controls":
